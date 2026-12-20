@@ -910,45 +910,51 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  animation: cardFadeIn 0.4s ease both;
 }
 
 .listing-card:hover {
   border-color: var(--border-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
 }
 
-.corner-badge {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  font-size: 11px;
-  color: var(--text-muted);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  padding: 2px 7px;
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.listing-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-right: 68px;
+/* Colorful per-card accents (cycles automatically for every added app) */
+.listing-card:nth-child(6n+1) {
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.14), var(--bg-surface) 65%);
+  border-color: rgba(37, 99, 235, 0.28);
 }
-
-.icon-box-48 {
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-input);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-muted);
-  flex-shrink: 0;
+.listing-card:nth-child(6n+2) {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), var(--bg-surface) 65%);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+.listing-card:nth-child(6n+3) {
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.14), var(--bg-surface) 65%);
+  border-color: rgba(168, 85, 247, 0.28);
+}
+.listing-card:nth-child(6n+4) {
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.14), var(--bg-surface) 65%);
+  border-color: rgba(245, 158, 11, 0.28);
+}
+.listing-card:nth-child(6n+5) {
+  background: linear-gradient(145deg, rgba(244, 63, 94, 0.14), var(--bg-surface) 65%);
+  border-color: rgba(244, 63, 94, 0.28);
+}
+.listing-card:nth-child(6n+6) {
+  background: linear-gradient(145deg, rgba(6, 182, 212, 0.14), var(--bg-surface) 65%);
+  border-color: rgba(6, 182, 212, 0.28);
 }
 
 .listing-name {
