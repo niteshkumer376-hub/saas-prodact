@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Udhaar Khata – dukaan ka udhaar, ek jagah</title>
+<meta name="description" content="Digital udhaar khata for small shops. Track who owes you, add payments and send WhatsApp reminders in one tap.">
+<style>
+:root{--bg:#edf2ef;--ink:#13231b;--mut:#5b6b62;--card:#fff;--line:#d5dfd9;--pri:#0b6e4f;--pri-t:#fff;--saf:#f4a300;--due:#c4352b;--adv:#0b6e4f}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1612;--ink:#e6f0ea;--mut:#92a69b;--card:#16231d;--line:#27382f;--pri:#33c28f;--pri-t:#0d1612;--saf:#ffbf3c;--due:#ff7a6e;--adv:#33c28f}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Segoe UI','Avenir Next',system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.w{max-width:640px;margin:0 auto;padding:16px 14px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font:700 26px Georgia,serif;margin:0;letter-spacing:-.3px}
+h2{font:700 19px Georgia,serif;margin:0 0 8px}
+.m{color:var(--mut)}.sm{font-size:14px}
+.hero{background:var(--pri);color:var(--pri-t);border-radius:8px;padding:20px 18px;margin:14px 0;border-bottom:6px solid var(--saf)}
+.hero .big{font:700 44px/1.1 Georgia,serif;margin:4px 0}
+.hero p{margin:0;opacity:.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+button{font:600 15px inherit;font-family:inherit;cursor:pointer;border-radius:6px;border:0;padding:10px 14px}
+.p{background:var(--pri);color:var(--pri-t)}.g{background:none;color:var(--ink);border:1px solid var(--line)}
+.d{background:var(--due);color:#fff}.s{background:var(--saf);color:#13231b}
+.wa{background:#1fa855;color:#fff}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.cu{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:13px 14px;margin-bottom:8px}
+.cu b{font-weight:600}
+.amt{font:700 20px Georgia,serif;white-space:nowrap}
+.due{color:var(--due)}.adv{color:var(--adv)}
+.tag{display:inline-block;font-size:12px;background:var(--saf);color:#13231b;border-radius:99px;padding:1px 8px;margin-left:6px;font-weight:600}
+.tx{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tx:last-child{border:0}
+.x{background:none;color:var(--mut);padding:0 6px;font-size:18px}
+.bal{font:700 40px/1.1 Georgia,serif;margin:2px 0 10px}
+.empty{text-align:center;padding:30px 10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=n=>'₹'+Math.abs(Math.round(n*100)/100).toLocaleString('en-IN');
+const iso=d=>d.toISOString().slice(0,10);
+const ago=n=>iso(new Date(Date.now()-n*864e5));
+const fmt=s=>new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+let S={shop:{name:'',upi:''},cust:[]},cur=null,q='',ui='';
+try{const r=localStorage.getItem('udhaarkhata');if(r)S=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem('udhaarkhata',JSON.stringify(S))}catch(e){}};
+
+const bal=c=>c.tx.reduce((a,t)=>a+(t.t==='g'?t.amt:-t.amt),0);
+const last=c=>c.tx.length?c.tx.map(t=>t.d).sort().pop():ago(0);
+const idle=c=>Math.floor((Date.now()-new Date(last(c)+'T00:00:00'))/864e5);
+
+function demo(){
+  const T=(t,amt,note,n)=>({id:uid(),t,amt,note,d:ago(n)});
+  S.shop={name:S.shop.name||'Sharma Kirana Store',upi:S.shop.upi||''};
+  S.cust=[
+    {id:uid(),name:'Sharma Ji',phone:'9876501234',tx:[T('g',1200,'Ration',45),T('g',450,'Tel aur chai patti',40),T('p',500,'Cash',10)]},
+    {id:uid(),name:'Meena Devi',phone:'9812345678',tx:[T('g',800,'Mahine ka saaman',5)]},
+    {id:uid(),name:'Ramesh Bhai',phone:'9898989898',tx:[T('g',3000,'Shaadi ka order',60),T('p',1000,'UPI',50)]},
+    {id:uid(),name:'Pooja',phone:'9123456780',tx:[T('g',250,'Doodh aur bread',2)]},
+    {id:uid(),name:'Imran Bhai',phone:'9000011111',tx:[T('g',1500,'Saaman',20),T('p',1500,'UPI',3)]}
+  ];save();
+}
+
+function home(){
+  const owe=S.cust.filter(c=>bal(c)>0),total=owe.reduce((a,c)=>a+bal(c),0),old=owe.filter(c=>idle(c)>=30);
+  const list=S.cust.filter(c=>c.name.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>bal(b)-bal(a));
+  $('#app').innerHTML=`
+  <div class="top"><div><h1>${esc(S.shop.name||'Udhaar Khata')}</h1><span class="m sm">Udhaar khata</span></div>
+  <button class="g" data-a="settings">Settings</button></div>
+  ${ui==='settings'?`<div class="card"><h2>Dukaan ki details</h2>
+   <label for="sn">Dukaan ka naam</label><input id="sn" value="${esc(S.shop.name)}" placeholder="e.g. Sharma Kirana Store">
+   <label for="su">UPI ID (reminder mein jayegi)</label><input id="su" value="${esc(S.shop.upi)}" placeholder="e.g. 9876543210@upi">
+   <div class="row" style="margin-top:12px"><button class="p" data-a="saveShop">Save</button><button class="g" data-a="export">CSV download</button></div></div>`:''}
+  <div class="hero"><p>Total baaki</p><div class="big">${inr(total)}</div>
+  <p>${owe.length} log ka udhaar baaki${old.length?` · ${old.length} ka 30+ din se hisaab nahi`:''}</p></div>
+  <div class="row" style="margin-bottom:12px"><input id="sr" placeholder="Naam se dhoondho" value="${esc(q)}" aria-label="Search customer">
+  <button class="p" data-a="newC" style="flex:0 0 auto">+ Naya customer</button></div>
+  ${ui==='new'?`<form class="card" id="nf"><h2>Naya customer</h2>
+   <label for="nn">Naam</label><input id="nn" required placeholder="e.g. Sharma Ji">
+   <label for="np">Phone (WhatsApp wala)</label><input id="np" inputmode="numeric" placeholder="10 digit number">
+   <div class="row" style="margin-top:12px"><button class="p">Add karo</button><button type="button" class="g" data-a="cancel">Cancel</button></div></form>`:''}
+  ${list.length?list.map(c=>{const b=bal(c);return`<button class="cu" data-c="${c.id}"><span><b>${esc(c.name)}</b>${b>0&&idle(c)>=30?'<span class="tag">Purana</span>':''}<br><span class="m sm">${c.tx.length?'Aakhri hisaab '+fmt(last(c)):'Abhi koi entry nahi'}</span></span>
+   <span class="amt ${b>0?'due':'adv'}">${b===0?'Clear':inr(b)}<br><span class="m sm" style="font:400 12px sans-serif">${b>0?'lena hai':b<0?'advance':''}</span></span></button>`}).join(''):
+   `<div class="card empty"><h2>${S.cust.length?'Koi match nahi mila':'Abhi koi customer nahi'}</h2><p class="m">${S.cust.length?'Doosra naam try karo.':'Pehla customer add karo, ya demo data se dekho app kaisa dikhta hai.'}</p>${S.cust.length?'':'<button class="s" data-a="demo">Demo data daalo</button>'}</div>`}`;
+  const sr=$('#sr');if(sr){sr.oninput=e=>{q=e.target.value;const p=e.target.selectionStart;home();const n=$('#sr');n.focus();n.setSelectionRange(p,p)}}
+  const nf=$('#nf');if(nf)nf.onsubmit=e=>{e.preventDefault();const c={id:uid(),name:$('#nn').value.trim(),phone:$('#np').value.replace(/\D/g,''),tx:[]};S.cust.push(c);save();ui='';cur=c.id;render()};
+}
+
+function detail(){
+  const c=S.cust.find(x=>x.id===cur);if(!c){cur=null;return home()}
+  const b=bal(c),tx=[...c.tx].sort((x,y)=>y.d.localeCompare(x.d));
+  $('#app').innerHTML=`
+  <div class="top"><button class="g" data-a="back">← Wapas</button><button class="g" data-a="delC">Customer hatao</button></div>
+  <div class="hero"><p>${esc(c.name)}${c.phone?' · '+esc(c.phone):''}</p>
+  <div class="big">${b===0?'Clear':inr(b)}</div><p>${b>0?'aapko lena hai':b<0?'advance diya hua hai':'koi udhaar baaki nahi'}</p></div>
+  ${b>0?`<div class="row" style="margin-bottom:12px"><button class="wa" data-a="remind">WhatsApp par yaad dilao</button></div><p class="m sm" id="rm" role="status"></p>`:''}
+  <form class="card" id="ef"><h2>Nayi entry</h2>
+   <div class="row"><div><label for="am">Rupaye</label><input id="am" type="number" min="1" step="any" inputmode="decimal" required placeholder="0"></div>
+   <div><label for="nt">Kis cheez ka (optional)</label><input id="nt" placeholder="e.g. Ration"></div></div>
+   <div class="row" style="margin-top:12px"><button class="d" data-t="g">Udhaar diya</button><button class="p" data-t="p">Payment mila</button></div></form>
+  <div class="card"><h2>Hisaab</h2>${tx.length?tx.map(t=>`<div class="tx"><div><b>${t.t==='g'?'Udhaar diya':'Payment mila'}</b><br><span class="m sm">${fmt(t.d)}${t.note?' · '+esc(t.note):''}</span></div>
+   <div style="text-align:right"><span class="amt ${t.t==='g'?'due':'adv'}">${t.t==='g'?'+':'−'}${inr(t.amt)}</span><button class="x" data-del="${t.id}" aria-label="Entry hatao">×</button></div></div>`).join(''):'<p class="m">Abhi koi entry nahi.</p>'}</div>`;
+  $('#ef').onsubmit=e=>{e.preventDefault();const a=parseFloat($('#am').value);if(!(a>0))return;
+    c.tx.push({id:uid(),t:e.submitter.dataset.t,amt:a,note:$('#nt').value.trim(),d:ago(0)});save();detail()};
+}
+
+function remind(c){
+  const b=bal(c);let p=c.phone;
+  if(!p){$('#rm').textContent='Is customer ka phone number nahi hai. Number add karne ke liye customer hatao aur dobara banao.';return}
+  if(p.length===10)p='91'+p;
+  const msg=`Namaste ${c.name} ji, ${S.shop.name||'hamari dukaan'} se yaad dila rahe hain ki aapka ${inr(b)} baaki hai.${S.shop.upi?' UPI se bhej sakte hain: '+S.shop.upi+'.':''} Dhanyavaad.`;
+  window.open('https://wa.me/'+p+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+function exportCsv(){
+  const rows=[['Customer','Phone','Date','Type','Amount','Note']];
+  S.cust.forEach(c=>c.tx.forEach(t=>rows.push([c.name,c.phone,t.d,t.t==='g'?'Udhaar':'Payment',t.amt,t.note||''])));
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='udhaar-khata.csv';a.click();
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-a],[data-c],[data-del]');if(!t)return;
+  if(t.dataset.c){cur=t.dataset.c;return render()}
+  if(t.dataset.del){const c=S.cust.find(x=>x.id===cur);c.tx=c.tx.filter(x=>x.id!==t.dataset.del);save();return detail()}
+  const a=t.dataset.a,c=S.cust.find(x=>x.id===cur);
+  if(a==='back'){cur=null;render()}
+  else if(a==='settings'){ui=ui==='settings'?'':'settings';home()}
+  else if(a==='saveShop'){S.shop={name:$('#sn').value.trim(),upi:$('#su').value.trim()};save();ui='';home()}
+  else if(a==='newC'){ui='new';home();$('#nn').focus()}
+  else if(a==='cancel'){ui='';home()}
+  else if(a==='demo'){demo();home()}
+  else if(a==='export')exportCsv();
+  else if(a==='remind')remind(c);
+  else if(a==='delC'){if(t.dataset.sure){S.cust=S.cust.filter(x=>x.id!==cur);cur=null;save();render()}else{t.dataset.sure=1;t.textContent='Pakka hatana hai? Dobara dabao'}}
+});
+function render(){cur?detail():home()}
+render();
+</script>
+</body>
+</html>

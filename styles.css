@@ -186,6 +186,7 @@ textarea {
   padding: 0 24px 64px;
 }
 
+/* Collapse sidebars into fixed top/bottom horizontal strips below 1024px */
 @media (max-width: 1023px) {
   .partner-rail {
     width: 100%;
@@ -481,6 +482,7 @@ textarea {
   background: var(--bg-elevated);
 }
 
+/* Buttons & Inputs */
 .btn-primary {
   background-color: var(--cta-bg);
   color: var(--cta-text);
