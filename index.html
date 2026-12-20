@@ -15,9 +15,7 @@
 <body>
   <!-- Entry Intro Animation Overlay -->
   <div id="intro-overlay" class="intro-overlay" aria-label="Intro animation">
-    <video class="intro-video" autoplay muted playsinline>
-      <source src="assets/bg-animation.mp4" type="video/mp4" />
-    </video>
+    <canvas id="intro-canvas" class="intro-video"></canvas>
     <div class="intro-scrim"></div>
     <div class="intro-brand">
       <span class="brand-star intro-star" aria-hidden="true">💫</span>
@@ -29,12 +27,10 @@
 
   <!-- Continuous Background Animation -->
   <div class="bg-video-wrap" aria-hidden="true">
-    <video id="bg-video" class="bg-video" autoplay muted loop playsinline>
-      <source src="assets/bg-animation.mp4" type="video/mp4" />
-    </video>
+    <canvas id="bg-canvas" class="bg-video"></canvas>
     <div class="bg-video-scrim"></div>
   </div>
-
+  
   <!-- Fixed Left Partner Sidebar (5 equal vertical rows on >=1024px; top strip below 1024px) -->
   <aside class="partner-rail partner-rail-left" aria-label="Left Partner Rail">
     <a href="#advertise" class="partner-slot rail-plum">
