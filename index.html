@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>saas prodact — Verified-Revenue SaaS Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Entry Intro Animation Overlay -->
+  <div id="intro-overlay" class="intro-overlay" aria-label="Intro animation">
+    <video class="intro-video" autoplay muted playsinline>
+      <source src="assets/bg-animation.mp4" type="video/mp4" />
+    </video>
+    <div class="intro-scrim"></div>
+    <div class="intro-brand">
+      <span class="brand-star intro-star" aria-hidden="true">💫</span>
+      <span class="intro-wordmark">saas prodact</span>
+      <span class="intro-tagline">Verified-Revenue SaaS Marketplace</span>
+    </div>
+    <button type="button" id="skip-intro-btn" class="btn-outline-sm intro-skip">Skip intro →</button>
+  </div>
+
+  <!-- Continuous Background Animation -->
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video id="bg-video" class="bg-video" autoplay muted loop playsinline>
+      <source src="assets/bg-animation.mp4" type="video/mp4" />
+    </video>
+    <div class="bg-video-scrim"></div>
+  </div>
+
+  <!-- Fixed Left Partner Sidebar (5 equal vertical rows on >=1024px; top strip below 1024px) -->
+  <aside class="partner-rail partner-rail-left" aria-label="Left Partner Rail">
+    <a href="#advertise" class="partner-slot rail-plum">
+      <span class="partner-slot-label">Partner Slot 01</span>
+      <span class="partner-slot-sub">Sponsor slot</span>
+    </a>
+    <a href="#advertise" class="partner-slot rail-navy">
+      <span class="partner-slot-label">Partner Slot 02</span>
+      <span class="partner-slot-sub">Sponsor slot</span>
+    </a>
+    <a href="#advertise" class="partner-slot rail-forest">
+      <span class="partner-slot-label">Partner Slot 03</span>
+      <span class="partner-slot-sub">Sponsor slot</span>
+    </a>
+    <a href="#advertise" class="partner-slot rail-rust">
+      <span class="partner-slot-label">Partner Slot 04</span>
+      <span class="partner-slot-sub">Sponsor slot</span>
+    </a>
+    <a href="#advertise" class="partner-slot rail-slate">
+      <span class="partner-slot-label">Partner Slot 05</span>
+      <span class="partner-slot-sub">Sponsor slot</span>
+    </a>
+  </aside>
+
+  <!-- Fixed Right Partner Sidebar (5 equal vertical rows on >=1024px; bottom strip below 1024px) -->
+  <aside class="partner-rail partner-rail-right" aria-label="Right Partner Rail">
+    <a href="#advertise" class="partner-slot rail-navy">
+      <span class="partner-slot-label">Partner Slot 06</span>
+      <span class="partner-slot-sub">Sponsor slot</span>
+    </a>
+    <a href="#advertise" class="partner-slot rail-forest">
+      <span class="partner-slot-label">Partner Slot 07</span>
+      <span class="partner-slot-sub">Sponsor slot</span>
+    </a>
+    <a href="#advertise" class="partner-slot rail-plum">
+      <span class="partner-slot-label">Partner Slot 08</span>
+      <span class="partner-slot-sub">Sponsor slot</span>
+    </a>
+    <a href="#advertise" class="partner-slot rail-slate">
+      <span class="partner-slot-label">Partner Slot 09</span>
+      <span class="partner-slot-sub">Sponsor slot</span>
+    </a>
+    <a href="#advertise" class="partner-slot rail-advertise">
+      <span class="partner-slot-label">+ Advertise</span>
+      <span class="partner-slot-sub">Reserve slot</span>
+    </a>
+  </aside>
+
+  <!-- Center Main Column -->
+  <div class="main-column">
+    <!-- 1. Sticky Navbar -->
+    <header class="navbar">
+      <div class="navbar-inner">
+        <div class="navbar-left">
+          <a href="#" class="brand-link" aria-label="saas prodact home">
+            <span class="brand-star" aria-hidden="true">💫</span>
+            <span class="brand-wordmark">saas prodact</span>
+          </a>
+
+          <nav class="nav-dropdowns" aria-label="Primary Navigation">
+            <div class="dropdown">
+              <button class="nav-btn" type="button" data-dropdown="buyers" aria-expanded="false">
+                Buyers <span class="caret">▾</span>
+              </button>
+              <div class="dropdown-menu" id="dropdown-buyers" role="menu">
+                <a href="#directory" role="menuitem">Browse Directory</a>
+                <a href="#best-deals" role="menuitem">Best Deals</a>
+                <a href="#leaderboard" role="menuitem">Top 50 Leaderboard</a>
+              </div>
+            </div>
+            <div class="dropdown">
+              <button class="nav-btn" type="button" data-dropdown="sellers" aria-expanded="false">
+                Sellers <span class="caret">▾</span>
+              </button>
+              <div class="dropdown-menu" id="dropdown-sellers" role="menu">
+                <button type="button" class="dropdown-action" data-open-modal="add-listing" role="menuitem">+ Add listing</button>
+                <a href="#mcp-section" role="menuitem">MCP Integration</a>
+                <a href="#footer" role="menuitem">Verification Guide</a>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="navbar-right">
+          <button class="btn-outline" type="button" id="login-btn">Log in</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 2. Hero Section -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="live-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Live verified revenue marketplace</span>
+        </div>
+        <h1 id="hero-title" class="hero-title">Buy and sell products with verified revenue</h1>
+        <p class="hero-subtitle">
+          Browse SaaS, AI, and digital products with real-time revenue metrics.<br />
+          Connect directly with founders and close with verified data.
+        </p>
+        <div class="hero-actions">
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="hero-search"
+              class="search-input"
+              placeholder="Search listings by name, category, or metric..."
+              aria-label="Search listings"
+            />
+          </div>
+          <button type="button" class="btn-primary" data-open-modal="add-listing">+ Add listing</button>
+        </div>
+      </section>
+
+      <!-- 3. Best Deals Strip -->
+      <section id="best-deals" class="section" aria-labelledby="deals-title">
+        <div class="section-header-row">
+          <h2 id="deals-title" class="section-h2">Best Deals</h2>
+          <a href="#directory" class="btn-outline-sm">View all listings →</a>
+        </div>
+        <div class="deals-grid" id="deals-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </section>
+
+      <!-- 4. Highlight / Testimonial Slot -->
+      <section class="section testimonial-section" aria-label="Featured Seller Highlight">
+        <div class="testimonial-card">
+          <blockquote class="testimonial-quote" id="testimonial-quote">
+            “Seller testimonial quote slot — verified revenue metrics and transparent handoff.”
+          </blockquote>
+          <div class="testimonial-meta">
+            <div class="avatar-slot" aria-hidden="true">S1</div>
+            <div class="testimonial-author">
+              <span class="author-name" id="testimonial-author">Seller Slot 01</span>
+              <span class="exit-pill" id="testimonial-exit">Exit Slot —</span>
+            </div>
+          </div>
+          <div class="carousel-dots" role="tablist" aria-label="Testimonial slides">
+            <button type="button" class="dot active" data-slide="0" aria-label="Slide 1" aria-selected="true"></button>
+            <button type="button" class="dot" data-slide="1" aria-label="Slide 2" aria-selected="false"></button>
+            <button type="button" class="dot" data-slide="2" aria-label="Slide 3" aria-selected="false"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Browse Directory Grid -->
+      <section id="directory" class="section" aria-labelledby="directory-title">
+        <div class="section-header-centered">
+          <h2 id="directory-title" class="section-h2">Browse Directory</h2>
+        </div>
+
+        <div class="directory-controls">
+          <div class="category-tabs" role="tablist" aria-label="Product categories">
+            <button type="button" class="tab-btn active" data-category="All" role="tab" aria-selected="true">All</button>
+            <button type="button" class="tab-btn" data-category="AI" role="tab" aria-selected="false">AI</button>
+            <button type="button" class="tab-btn" data-category="SaaS" role="tab" aria-selected="false">SaaS</button>
+            <button type="button" class="tab-btn" data-category="Mobile apps" role="tab" aria-selected="false">Mobile apps</button>
+            <button type="button" class="tab-btn" data-category="Productivity" role="tab" aria-selected="false">Productivity</button>
+            <button type="button" class="tab-btn" data-category="Marketing" role="tab" aria-selected="false">Marketing</button>
+            <button type="button" class="tab-btn" data-category="Developer tools" role="tab" aria-selected="false">Developer tools</button>
+          </div>
+
+          <div class="sort-wrap">
+            <label for="sort-select" class="sr-only">Sort listings</label>
+            <select id="sort-select" class="select-input">
+              <option value="default">Sort: Featured</option>
+              <option value="mrr-desc">MRR: High to Low</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="directory-grid" id="directory-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </section>
+
+      <!-- 6. Numbers Callout -->
+      <section class="section numbers-callout" aria-label="Marketplace Metrics">
+        <p class="callout-statement">
+          Tracking
+          <span class="callout-pill" id="stat-listings">0</span>
+          verified listings across
+          <span class="callout-pill" id="stat-mrr">—</span>
+          in monthly revenue and
+          <span class="callout-pill" id="stat-deals">—</span>
+          in active deals.
+        </p>
+        <div class="hero-actions">
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="callout-search"
+              class="search-input"
+              placeholder="Filter directory..."
+              aria-label="Filter directory"
+            />
+          </div>
+          <button type="button" class="btn-primary" data-open-modal="add-listing">+ Add listing</button>
+        </div>
+      </section>
+
+      <!-- 7. AI / MCP Integration Split -->
+      <section id="mcp-section" class="section" aria-labelledby="mcp-title">
+        <div class="mcp-icons-row" aria-hidden="true">
+          <div class="mcp-tool-box">AI 01</div>
+          <div class="mcp-tool-box">AI 02</div>
+          <div class="mcp-tool-box">AI 03</div>
+          <div class="mcp-tool-box">AI 04</div>
+          <div class="mcp-tool-box">AI 05</div>
+        </div>
+        <div class="section-header-centered">
+          <h2 id="mcp-title" class="section-h2">Query verified listings with MCP</h2>
+        </div>
+
+        <div class="mcp-split">
+          <!-- Left: macOS-style dark chat window -->
+          <div class="macos-window">
+            <div class="macos-titlebar">
+              <div class="macos-dots" aria-hidden="true">
+                <span class="mac-dot mac-red"></span>
+                <span class="mac-dot mac-yellow"></span>
+                <span class="mac-dot mac-green"></span>
+              </div>
+              <span class="macos-title">saas prodact MCP connected</span>
+              <span class="live-dot" aria-hidden="true"></span>
+            </div>
+            <div class="macos-body">
+              <div class="chat-msg chat-user">
+                <span class="chat-role">user</span>
+                <p>Find SaaS listings with verified revenue and clean multiples.</p>
+              </div>
+              <div class="chat-msg chat-assistant">
+                <span class="chat-role">mcp</span>
+                <p>Connected to <code>saas prodact</code>. Ready to query live listings, MRR, and asking multiples.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Numbered steps 1-3 with copyable MCP endpoint -->
+          <div class="mcp-steps">
+            <div class="mcp-step">
+              <span class="step-num">1</span>
+              <div class="step-content">
+                <h3>Copy the MCP server endpoint</h3>
+                <div class="copy-box">
+                  <code id="mcp-endpoint">https://mcp.saasprodact.example/sse</code>
+                  <button type="button" class="btn-outline-sm" id="copy-mcp-btn">Copy</button>
+                </div>
+              </div>
+            </div>
+            <div class="mcp-step">
+              <span class="step-num">2</span>
+              <div class="step-content">
+                <h3>Add to your AI client</h3>
+                <p>Paste the endpoint into your MCP-compatible client configuration.</p>
+              </div>
+            </div>
+            <div class="mcp-step">
+              <span class="step-num">3</span>
+              <div class="step-content">
+                <h3>Query verified metrics</h3>
+                <p>Filter by MRR, category, or asking multiple in natural language.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Top 50 Leaderboard Table -->
+      <section id="leaderboard" class="section" aria-labelledby="leaderboard-title">
+        <div class="section-header-row">
+          <h2 id="leaderboard-title" class="section-h2">Top 50 Leaderboard</h2>
+          <div class="leaderboard-filters">
+            <select id="lb-metric" class="select-input" aria-label="Leaderboard metric">
+              <option value="mrr">Metric: MRR</option>
+              <option value="arr">Metric: ARR</option>
+              <option value="growth">Metric: Growth</option>
+            </select>
+            <select id="lb-timeframe" class="select-input" aria-label="Leaderboard timeframe">
+              <option value="30d">Last 30 days</option>
+              <option value="90d">Last 90 days</option>
+              <option value="12m">Last 12 months</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Product</th>
+                <th scope="col">Owner</th>
+                <th scope="col" class="text-right">MRR</th>
+                <th scope="col" class="text-right">MoM Growth</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <!-- Rendered by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. Footer -->
+    <footer id="footer" class="footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Marketplace</h4>
+          <a href="#directory">Browse Directory</a>
+          <a href="#best-deals">Best Deals</a>
+          <a href="#leaderboard">Top 50 Leaderboard</a>
+        </div>
+        <div class="footer-col">
+          <h4>Sellers</h4>
+          <button type="button" class="footer-link-btn" data-open-modal="add-listing">+ Add listing</button>
+          <a href="#mcp-section">MCP Integration</a>
+          <a href="#advertise">Sponsor Slots</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="#">Verification</a>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-attr">saas prodact — Verified-revenue SaaS marketplace template</span>
+        <button type="button" class="btn-outline-sm" id="theme-toggle" aria-label="Toggle color theme">
+          Theme: Dark
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Add Listing Modal -->
+  <div class="modal-backdrop" id="add-listing-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-h2">Add listing</h2>
+        <button type="button" class="modal-close" id="close-modal-btn" aria-label="Close modal">✕</button>
+      </div>
+      <form id="add-listing-form" class="modal-form">
+        <div class="form-row">
+          <label for="listing-name">Product name</label>
+          <input id="listing-name" type="text" required placeholder="e.g. Acme Analytics" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-row">
+            <label for="listing-status">Listing type</label>
+            <select id="listing-status">
+              <option value="for-sale">For sale</option>
+              <option value="showcase">Not for sale (Showcase)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="listing-category">Category</label>
+            <select id="listing-category">
+              <option value="SaaS">SaaS</option>
+              <option value="AI">AI</option>
+              <option value="Mobile apps">Mobile apps</option>
+              <option value="Productivity">Productivity</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Developer tools">Developer tools</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="listing-owner">Owner</label>
+          <input id="listing-owner" type="text" placeholder="e.g. @founder" />
+        </div>
+        <div class="form-row">
+          <label for="listing-desc">Description</label>
+          <textarea id="listing-desc" rows="3" placeholder="Brief 1-3 line product description..."></textarea>
+        </div>
+        <div class="form-row-3">
+          <div class="form-row">
+            <label for="listing-mrr">MRR ($)</label>
+            <input id="listing-mrr" type="number" min="0" placeholder="0" />
+          </div>
+          <div class="form-row">
+            <label for="listing-price">Asking Price ($)</label>
+            <input id="listing-price" type="number" min="0" placeholder="0" />
+          </div>
+          <div class="form-row">
+            <label for="listing-growth">MoM Growth (%)</label>
+            <input id="listing-growth" type="number" step="0.1" placeholder="0.0" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn-primary">Publish listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
