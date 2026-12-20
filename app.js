@@ -20,6 +20,7 @@
   ];
 
   const defaultListings = [
+    { name: 'udaar-khata', category: 'SaaS', owner: 'Founder', desc: 'Digital udhaar khata for small shops. Track who owes you, add payments and send WhatsApp reminders in one tap.', mrr: null, price: null, multiple: null, badge: 'Visit & Use →', url: 'udaar-khata.html' },
     { name: 'Listing Card Slot 01', category: 'AI', owner: 'Owner Slot 01', desc: 'Neutral listing description slot — ready for verified product details.', mrr: null, price: null, multiple: null, badge: 'View / Offer' },
     { name: 'Listing Card Slot 02', category: 'SaaS', owner: 'Owner Slot 02', desc: 'Neutral listing description slot — ready for verified product details.', mrr: null, price: null, multiple: null, badge: 'View / Offer' },
     { name: 'Listing Card Slot 03', category: 'Mobile apps', owner: 'Owner Slot 03', desc: 'Neutral listing description slot — ready for verified product details.', mrr: null, price: null, multiple: null, badge: 'View / Offer' },
@@ -127,7 +128,7 @@
       .map(
         (item, i) => `
       <article class="listing-card">
-        <span class="corner-badge">${escapeHtml(item.badge || 'View / Offer')}</span>
+        ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="corner-badge">${escapeHtml(item.badge || 'Visit & Use →')}</a>` : `<span class="corner-badge">${escapeHtml(item.badge || 'View / Offer')}</span>`}
         <div class="listing-head">
           <div class="icon-box-48">${String(i + 1).padStart(2, '0')}</div>
           <div>
